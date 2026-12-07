@@ -80,7 +80,7 @@ em{font-style:normal;color:var(--coral)}
 .pano{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2vw,26px);overflow:hidden;opacity:.85}
 .row{display:flex;gap:clamp(14px,2vw,26px);width:max-content;animation:flow 60s linear infinite}
 .row.b{animation-direction:reverse;animation-duration:70s}
-.row img{height:clamp(150px,30vh,300px);width:auto;border-radius:16px;border:7px solid var(--cream);box-shadow:0 12px 30px rgba(0,0,0,.35);object-fit:cover;aspect-ratio:16/10}
+.row img{height:clamp(150px,30vh,300px);width:auto;max-width:none;border-radius:16px;border:7px solid var(--cream);box-shadow:0 12px 30px rgba(0,0,0,.35);object-fit:cover}
 .row img:nth-child(odd){transform:rotate(-1.5deg)}.row img:nth-child(even){transform:rotate(1.5deg)}
 @keyframes flow{to{transform:translateX(-50%)}}
 #s3:before{content:'';position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 55% 50% at 50% 52%,rgba(7,34,50,.75),rgba(7,34,50,.15) 100%)}
@@ -265,7 +265,7 @@ em{font-style:normal;color:var(--coral)}
     <dl class="info rise d4">
       <div><dt>일시</dt><dd><b>2026년 12월 18일(금) 저녁 7:30–9:30</b></dd></div>
       <div><dt>장소</dt><dd>서울 중구 퇴계로36가길 97 희년평화빌딩 지하</dd></div>
-      <div><dt>출연</dt><dd>함께하는교회 교우 5명 · 사회 유영(＜뉴스앤조이＞ 대표)</dd></div>
+      <div><dt>출연</dt><dd>함께하는교회 교우 5명</dd></div>
       <div><dt>정원</dt><dd>15~20명 · 12월 11일(목) 마감</dd></div>
       <div><dt>참가비</dt><dd>1만 원 (후원회원 무료) · 책 현장 할인 판매</dd></div>
       <div><dt>준비</dt><dd>간단한 다과가 준비되어 있습니다</dd></div>
@@ -297,13 +297,16 @@ const QUESTIONS = [
   '헌금, 꼭 건물에 써야 할까?','교회학교 없이 아이들은요?','여성도 설교하나요?','왜 늘 위에서 정해질까?',
   '목사님 말씀은 늘 맞을까?','교회 안에서 나는 뭘까?','다투면 누가 말려요?','주일마다 뭘 하세요?'
 ];
-const PHOTOS = ['400922_202831_3837','400921_202829_1250','400922_202833_4141','400922_202834_4355','400921_202830_139','400922_202835_450','400922_202832_3939','400922_202836_4530'];
+const PHOTO_ROWS = [
+  ['church/c01','church/c13','church/c06','400921_202829_1250','church/c11','church/c03','church/c16','church/c09','church/c00','church/c20','church/c14'],
+  ['church/c12','church/c04','church/c19','church/c08','400922_202836_4530','church/c05','church/c22','church/c17','church/c02','church/c07','church/c15','church/c21']
+];
 
 const apply = document.getElementById('apply');
 if (FORM_URL) apply.href = FORM_URL; else apply.addEventListener('click', e => { e.preventDefault(); alert('신청 링크 준비 중입니다.'); });
 
 document.querySelectorAll('.pano .row').forEach((row, r) => {
-  const list = r ? [...PHOTOS].reverse() : PHOTOS;
+  const list = PHOTO_ROWS[r];
   row.innerHTML = [...list, ...list].map(f => `<img src="img/${f}.jpg" alt="">`).join('');
 });
 
